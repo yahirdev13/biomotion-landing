@@ -655,8 +655,7 @@ h3 { font-size: 24px; letter-spacing: -.01em }
   background: var(--teal-500);
   flex-shrink: 0;
 }
-.service-detail--reverse { direction: rtl }
-.service-detail--reverse > * { direction: ltr }
+/* reverse handled by HTML order — no CSS needed */
 
 /* =================================================
    16. NOSOTROS — STORY & TEAM
@@ -1025,14 +1024,190 @@ h3 { font-size: 24px; letter-spacing: -.01em }
 }
 
 /* =================================================
-   22. MEDIA QUERIES
+   22. MODAL
+   ================================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: oklch(15% .035 200 / .72);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.modal-overlay.modal--open {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal-card {
+  background: #fff;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px -12px oklch(15% .035 200 / .45);
+  transform: translateY(20px) scale(.97);
+  transition: transform .28s cubic-bezier(.16,1,.3,1);
+}
+.modal-overlay.modal--open .modal-card {
+  transform: translateY(0) scale(1);
+}
+.modal-header {
+  background: linear-gradient(135deg, var(--teal-600), var(--teal-800));
+  padding: 28px 28px 24px;
+  border-radius: 24px 24px 0 0;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.15);
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background .15s;
+}
+.modal-close:hover { background: rgba(255,255,255,.25) }
+.modal-header-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 16px }
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: -.02em;
+  margin-bottom: 6px;
+}
+.modal-subtitle { font-size: 14px; color: oklch(94% .03 200); line-height: 1.5 }
+.modal-body { padding: 28px }
+.modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+.modal-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px }
+.modal-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: .01em;
+}
+.modal-field input,
+.modal-field textarea {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--stone-50);
+  color: var(--text-primary);
+  transition: border-color .15s, box-shadow .15s;
+  outline: none;
+  width: 100%;
+}
+.modal-field input:focus,
+.modal-field textarea:focus {
+  border-color: var(--teal-500);
+  box-shadow: 0 0 0 3px oklch(48% .11 200 / .12);
+  background: #fff;
+}
+.modal-field textarea { resize: vertical; min-height: 80px; line-height: 1.5 }
+.modal-select-wrap { position: relative }
+.modal-select-wrap select {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  padding: 12px 40px 12px 14px;
+  border: 1.5px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--stone-50);
+  color: var(--text-primary);
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.modal-select-wrap select:focus {
+  border-color: var(--teal-500);
+  box-shadow: 0 0 0 3px oklch(48% .11 200 / .12);
+  background: #fff;
+}
+.modal-select-wrap svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-muted);
+}
+.modal-alt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  text-align: center;
+}
+.modal-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal-700);
+}
+.modal-wa-link:hover { color: var(--coral-700) }
+.modal-success {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 28px 36px;
+}
+.modal-success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--teal-50);
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+}
+.modal-success-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  letter-spacing: -.02em;
+}
+.modal-success-msg {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 360px;
+  margin: 0 auto 24px;
+}
+
+/* =================================================
+   23. MEDIA QUERIES
    ================================================= */
 @media (max-width: 1100px) {
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px }
 }
+
 @media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 40px }
-  .philosophy-grid { grid-template-columns: 1fr; gap: 32px }
+  .hero-grid { grid-template-columns: 1fr; gap: 36px }
+  .philosophy-grid { grid-template-columns: 1fr; gap: 28px }
   .visit-grid { grid-template-columns: 1fr; gap: 40px }
   .story-grid { grid-template-columns: 1fr; gap: 40px }
   .mvv-grid { grid-template-columns: 1fr }
@@ -1041,26 +1216,70 @@ h3 { font-size: 24px; letter-spacing: -.01em }
   .equipment-grid { grid-template-columns: 1fr }
   .contact-grid { grid-template-columns: 1fr }
   .directions-grid { grid-template-columns: 1fr }
-  .service-detail { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 }
-  .service-detail--reverse { direction: ltr }
-  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(250,250,249,.97); backdrop-filter: blur(12px); flex-direction: column; gap: 0; padding: 8px 0; border-bottom: 1px solid var(--border-subtle) }
+  .service-detail { grid-template-columns: 1fr; gap: 28px; padding: 48px 0 }
+  /* mobile nav */
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(250,250,249,.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 0 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: 0 8px 24px -4px oklch(20% .02 60 / .1);
+  }
   .nav.nav--open { display: flex }
-  .nav-link { padding: 14px 24px; width: 100% }
+  .nav-link { padding: 14px 24px; width: 100%; border-radius: 0 }
   .nav-link--active::after { display: none }
   .nav-toggle { display: block }
   .nav-cta { display: none }
   .header .container { position: relative; flex-wrap: wrap }
+  /* service visual on mobile */
+  .service-detail-visual { aspect-ratio: 3/2 }
 }
+
 @media (max-width: 700px) {
+  .section { padding: 64px 0 }
   .services-grid { grid-template-columns: 1fr 1fr }
   .testimonials-grid { grid-template-columns: 1fr }
   .team-grid { grid-template-columns: 1fr }
   .facilities-grid { grid-template-columns: 1fr }
   .spaces-grid { grid-template-columns: 1fr 1fr }
-  .footer-grid { grid-template-columns: 1fr }
+  .footer-grid { grid-template-columns: 1fr 1fr }
+  .hero { padding: 48px 0 64px }
+  .hero-visual { aspect-ratio: 16/9; max-height: 340px }
+  .page-hero { padding: 52px 0 44px }
+  .cta-band { padding: 64px 0 }
+  .crosssell { padding: 56px 0 }
+  .modal-row { grid-template-columns: 1fr }
+  .topbar-hours { gap: 12px }
 }
+
 @media (max-width: 500px) {
+  .section { padding: 52px 0 }
+  .section-header { margin-bottom: 36px }
   .services-grid { grid-template-columns: 1fr }
   .spaces-grid { grid-template-columns: 1fr }
-  .hero-trust { gap: 16px }
+  .hero { padding: 36px 0 52px }
+  .hero-trust { gap: 12px; flex-wrap: wrap }
+  .trust-number { font-size: 28px }
+  .trust-label { font-size: 12px }
+  .page-hero { padding: 40px 0 36px }
+  .page-hero h1 { font-size: clamp(30px, 8vw, 44px) }
+  h2 { font-size: clamp(26px, 6vw, 40px) }
+  .testimonial { padding: 24px }
+  .testimonial-quote { font-size: 17px }
+  .hero-badge { left: 16px; right: 16px; bottom: 16px; padding: 14px }
+  .btn-lg { padding: 14px 22px; font-size: 14px }
+  .topbar { display: none }
+  .footer-grid { grid-template-columns: 1fr }
+  .mvv-grid { grid-template-columns: 1fr }
+  .modal-card { border-radius: 20px }
+  .modal-header { padding: 22px 20px 20px; border-radius: 20px 20px 0 0 }
+  .modal-body { padding: 20px }
 }
